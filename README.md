@@ -8,10 +8,24 @@ More information can be found on [Gialloblu Open Analytics Lab](https://pc1913-p
 
 ### Prerequisites
 
-- Python 3.11
+- Python 3.11+
 - pip
 
-### Setup
+### As a package
+
+Install it straight from GitHub (dependencies included) into any environment, e.g. a conda env used by KNIME:
+
+```bash
+pip install git+https://github.com/parmacalcio1913/players-matcher.git
+```
+
+Pin a tag or commit for reproducible pipelines: `...players-matcher.git@v0.1.0`.
+
+```python
+from players_matcher import BidirectionalPlayerMatcher, ProviderConfig
+```
+
+### For development
 
 1. **Clone the repository**
 
@@ -20,16 +34,22 @@ git clone https://github.com/parmacalcio1913/players-matcher.git
 cd players-matcher
 ```
 
-2. **Create a virtual environment and install the packages**
+2. **Create a virtual environment and install the package in editable mode**
 
 ```bash
 python3.11 -m venv venv
 source venv/bin/activate
-pip install -r requirements.txt
+pip install -e ".[test]"
+```
+
+3. **Run the tests**
+
+```bash
+pytest
 ```
 
 ## Quick Start
-Simply run:
+From the repository root, run:
 
 ```bash
 python main.py
@@ -38,7 +58,7 @@ python main.py
 This will:
 1. Load sample datasets from Soccerway and Transfermarkt
 2. Perform bidirectional fuzzy matching
-3. Output results to `matched_players.csv`
+3. Output results to `results/matched_players.csv`
 
 ## Expected Data Format
 
