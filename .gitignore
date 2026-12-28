@@ -1,1 +1,12 @@
 venv/*
+__pycache__/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+
+# WIP: LLM-assisted matching (in progress)
+src/players_matcher/llm_matching.py
+knime_*.py
+tests/
+0.69
